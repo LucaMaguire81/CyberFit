@@ -30,7 +30,7 @@ header('X-Frame-Options: DENY');
 // Session Configuration (secure, HttpOnly, SameSite cookies)
 // ---------------------------------------------------------------------------
 session_set_cookie_params([
-    'lifetime' => 0,          // Session cookie – expires when the browser closes
+    'lifetime' => 0,          // Session cookie: expires when the browser closes
     'path' => '/',
     'domain' => '',
     'secure' => true,         // Only transmit over HTTPS
@@ -89,7 +89,7 @@ try {
             $needsSeed = true;
         }
     } catch (PDOException $e) {
-        // Table does not exist yet – seed is required
+        // Table does not exist yet, seed is required
         $needsSeed = true;
     }
 

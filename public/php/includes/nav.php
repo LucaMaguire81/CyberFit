@@ -18,9 +18,9 @@ $nav_p = str_repeat('../', $nav_depth);
   <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
   <nav class="nav-menu">
     <ul>
-      <!-- Home link – visible to all visitors -->
+      <!-- Home link: visible to all visitors -->
       <li><a href="<?= $nav_p ?>main_pages/all_users/index.php">Início</a></li>
-      <!-- About Us – visible to all visitors -->
+      <!-- About Us: visible to all visitors -->
       <li><a href="<?= $nav_p ?>main_pages/all_users/about_us.php">Sobre Nós</a></li>
       <?php if (!empty($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
         <!-- Admin-only navigation links -->
