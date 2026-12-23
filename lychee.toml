@@ -1,0 +1,11 @@
+# lychee link checker configuration.
+max_retries = 3
+
+# Treat redirects and common bot-blocked or rate-limited responses as healthy.
+accept = [200, 204, 206, 301, 302, 403, 429]
+
+# External resources that block automated checks.
+exclude = [
+  "^https://img\\.shields\\.io/",
+  "^https://github\\.com/LucaMaguire81/CyberFit/actions",
+]

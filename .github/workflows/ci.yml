@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP lint and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo_sqlite, sqlite3
+          coverage: none
+
+      - name: Lint PHP files
+        run: |
+          find . -path ./vendor -prune -o -name '*.php' -print0 \
+            | xargs -0 -n1 -P4 php -l > /dev/null
+          echo "All application PHP files passed php -l."
+
+      - name: Validate composer.json
+        run: composer validate --no-check-publish --no-check-all
+
+      - name: Smoke test (serve the app and request the login page)
+        run: |
+          cd public
+          php -d extension=pdo_sqlite -d extension=sqlite3 -S 127.0.0.1:9000 > /tmp/php-server.log 2>&1 &
+          server_pid=$!
+          code="000"
+          for _ in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:9000/php/main_pages/all_users/login.php || true)
+            if [ "$code" = "200" ]; then break; fi
+            sleep 1
+          done
+          echo "HTTP status: $code"
+          if [ "$code" != "200" ]; then cat /tmp/php-server.log; fi
+          kill "$server_pid" 2>/dev/null || true
+          test "$code" = "200"
+
+      - name: Check database was created and seeded
+        run: |
+          test -f database/config.db && echo "SQLite database created."
+          count=$(php -r '$p = new PDO("sqlite:database/config.db"); echo $p->query("SELECT COUNT(*) FROM User")->fetchColumn();')
+          echo "Seeded users: $count"
+          test "$count" -ge 1
+
+  docs-lint:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: "README.md docs/architecture.md docs/features.md docs/my-contributions.md docs/quality.md"
+
+  links:
+    name: Link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress README.md docs/architecture.md docs/features.md docs/my-contributions.md docs/quality.md
+          fail: true

@@ -1,0 +1,102 @@
+.edit-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d7dde3;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    background-color: #fbfcfd;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.edit-input:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    background-color: #ffffff;
+}
+
+.save-btn-container {
+    grid-column: span 2;
+    margin-top: 15px;
+}
+
+.upload-button-label {
+    display: inline-flex;
+    cursor: pointer;
+}
+
+#upload-button {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+#upload-button:hover {
+    background-color: var(--brand-light);
+    color: white;
+}
+
+#dashboard-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    width: 100%;
+    padding: 12px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s, color: 0.2s;
+    background: var(--accent-main);
+    color: white;
+}
+
+#dashboard-button:hover {
+    background: var(--accent-hover);
+}
+
+.delete-account-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s, color 0.2s;
+    background: #e74c3c;
+    color: white;
+}
+
+.delete-account-btn:hover {
+    background: #c0392b;
+    color: white;
+}
+
+.delete-error {
+    color: #e74c3c;
+    font-weight: bold;
+    text-align: center;
+    margin: 1rem 0;
+    padding: 10px;
+    background: #fdf0ef;
+    border-radius: 6px;
+    border-left: 6px solid #e74c3c;
+}
+
+@media (max-width: 740px) {
+    .save-btn-container {
+        grid-column: span 1;
+    }
+}

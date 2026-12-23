@@ -1,0 +1,190 @@
+.profile-hero .content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid var(--brand-light);
+}
+
+.profile-hero h2 {
+    margin-bottom: 0.25rem;
+}
+
+.profile-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.profile-buttons a,
+.profile-buttons button {
+    padding: 0.6rem 1.5rem;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.25s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.profile-buttons .edit-btn {
+    background: var(--accent-main);
+    color: #fff;
+}
+
+.profile-buttons .edit-btn:hover {
+    background: var(--accent-hover);
+}
+
+.profile-buttons .logout-btn {
+    background: #dc3545;
+    color: #fff;
+}
+
+.profile-buttons .logout-btn:hover {
+    background: #c82333;
+}
+
+.information {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.information p {
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background: #fff;
+    border-radius: 6px;
+    border-left: 6px solid var(--brand-primary);
+}
+
+/* ===== Legacy layout (admin_profile, trainer_profile, edit_trainer_profile) ===== */
+.content {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.left-side {
+    flex: 0 0 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.left-side .profile-photo {
+    width: 140px;
+    height: 140px;
+}
+
+.user-fullname {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 0;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.buttons a {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-family: "Montserrat", sans-serif;
+    font-weight: bold;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+#edit-button {
+    background: var(--accent-main);
+    color: #fff;
+}
+
+#edit-button:hover {
+    background: var(--accent-hover);
+}
+
+#dashboard-button {
+    background: var(--brand-primary);
+    color: #fff;
+}
+
+#dashboard-button:hover {
+    background: #245168;
+}
+
+#logout-button {
+    background: #dc3545;
+    color: #fff;
+}
+
+#logout-button:hover {
+    background: #c82333;
+}
+
+.right-side {
+    flex: 1;
+    min-width: 0;
+}
+
+.right-side h1 {
+    font-family: "Oswald", sans-serif;
+    color: var(--text-main);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+/* ===== Media Queries ===== */
+@media (max-width: 740px) {
+    .information {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left-side {
+        flex: none;
+        width: 100%;
+    }
+
+    .right-side {
+        width: 100%;
+    }
+}

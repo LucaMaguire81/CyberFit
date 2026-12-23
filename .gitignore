@@ -1,0 +1,24 @@
+# SQLite database (auto-created and seeded on the first request)
+database/config.db
+
+# User uploads (keep the directory, ignore its contents)
+public/images/uploads/*
+!public/images/uploads/.gitkeep
+
+# Composer
+# vendor/ is intentionally committed so the app runs without composer install.
+vendor/bin/
+
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Internal working notes (not published)
+.internal/
+
+# Logs
+*.log
