@@ -7,6 +7,12 @@ A gym management web application: members book classes and personal training, tr
 
 > Team project for the Web Languages and Technologies course at FEUP (LEIC, 2026), built by a team of three. Plain PHP, SQLite and vanilla JavaScript, no framework.
 
+## Screenshots
+
+![CyberFit landing page, member reservations, trainer dashboard and admin dashboard](./assets/hero.png)
+
+![CyberFit personal training booking, equipment, admin class catalog and login](./assets/gallery.png)
+
 ## Overview
 
 CyberFit is a full web application for running a fitness center. It has three roles. Members browse the class schedule, enroll and cancel enrollments, book personal training, reserve equipment and leave reviews. Trainers manage their profile and class schedule and see analytics for their classes. Admins manage members, trainers, the class catalog and the equipment, and get gym-wide metrics.
